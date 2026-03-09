@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Front Page Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Dancing+Script:wght@700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Page 1: Login -->
+  <div class="page active" id="pg-login">
+    <div class="page-scroll">
+      <div class="header">
+        <h1>Front Page</h1>
+        <p>Create your academic page</p>
+      </div>
+      <div class="card">
+        <h2>Login</h2>
+        <p class="sub">Enter your mobile number</p>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" id="phoneInput" placeholder="+91 9XXXXXXXXX" maxlength="10">
+        </div>
+        <button class="btn btn-primary" onclick="sendOTP()">Send OTP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 2: OTP -->
+  <div class="page" id="pg-otp">
+    <div class="page-scroll">
+      <div class="header">
+        <h1>Friend Page</h1>
+      </div>
+      <div class="card">
+        <button class="back-btn" onclick="goTo('pg-login')">Back</button>
+        <h2>OTP Verify</h2>
+        <p class="sub">OTP has been sent to your number</p>
+        <div class="otp-note">Test OTP: <span class="otp-display" id="displayOTP">----</span></div>
+        <div class="form-group">
+          <label>Enter OTP</label>
+          <div class="otp-boxes">
+            <input class="otp-box" id="o1" maxlength="1" oninput="otpNext(this,'o2')" onkeyup="otpPrev(event,this,'')">
+            <input class="otp-box" id="o2" maxlength="1" oninput="otpNext(this,'o3')" onkeyup="otpPrev(event,this,'o1')">
+            <input class="otp-box" id="o3" maxlength="1" oninput="otpNext(this,'o4')" onkeyup="otpPrev(event,this,'o2')">
+            <input class="otp-box" id="o4" maxlength="1" oninput="otpNext(this,'')" onkeyup="otpPrev(event,this,'o3')">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="verifyOTP()" style="margin-top:20px">Verify and Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 3: Templates -->
+  <div class="page" id="pg-templates">
+    <div class="page-scroll">
+      <div class="header">
+        <h1>Select Template</h1>
+        <p>Choose your favourite style</p>
+      </div>
+      <div class="progress-bar" id="progressDots"></div>
+      <div class="card" style="max-width:600px">
+        <h2>10 Templates</h2>
+        <p class="sub">Click a template to select it</p>
+        <div class="templates-grid">
+          <div class="template-card t1" onclick="selectTemplate(1,this)">
+            <div class="t-icon">&#128081;</div>
+            <div class="t-name">Dark Royal</div>
+          </div>
+          <div class="template-card t2" onclick="selectTemplate(2,this)">
+            <div class="t-icon">&#127807;</div>
+            <div class="t-name">Forest Green</div>
+          </div>
+          <div class="template-card t3" onclick="selectTemplate(3,this)">
+            <div class="t-icon">&#128293;</div>
+            <div class="t-name">Fire Red</div>
+          </div>
+          <div class="template-card t4" onclick="selectTemplate(4,this)">
+            <div class="t-icon">&#127754;</div>
+            <div class="t-name">Deep Ocean</div>
+          </div>
+          <div class="template-card t5" onclick="selectTemplate(5,this)">
+            <div class="t-icon">&#10024;</div>
+            <div class="t-name">Golden Hour</div>
+          </div>
+          <div class="template-card t6" onclick="selectTemplate(6,this)">
+            <div class="t-icon">&#127800;</div>
+            <div class="t-name">Rose Galaxy</div>
+          </div>
+          <div class="template-card t7" onclick="selectTemplate(7,this)">
+            <div class="t-icon">&#128142;</div>
+            <div class="t-name">Cyan Ice</div>
+          </div>
+          <div class="template-card t8" onclick="selectTemplate(8,this)">
+            <div class="t-icon">&#127818;</div>
+            <div class="t-name">Amber Dusk</div>
+          </div>
+          <div class="template-card t9" onclick="selectTemplate(9,this)">
+            <div class="t-icon">&#11035;</div>
+            <div class="t-name">Silver Night</div>
+          </div>
+          <div class="template-card t10" onclick="selectTemplate(10,this)">
+            <div class="t-icon">&#128302;</div>
+            <div class="t-name">Indigo Dream</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="goToDetails()">Next: Enter Details</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 4: Details -->
+  <div class="page" id="pg-details">
+    <div class="page-scroll">
+      <div class="header">
+        <h1>Enter Details</h1>
+      </div>
+      <div class="progress-bar" id="progressDots2"></div>
+      <div class="card">
+        <button class="back-btn" onclick="goTo('pg-templates')">Back</button>
+        <h2>Student Details</h2>
+        <p class="sub">Please fill all details correctly</p>
+        <div class="form-group">
+          <label>College Name</label>
+          <input type="text" id="collegeName" placeholder="Ex: Anna University">
+        </div>
+        <div class="form-group">
+          <label>Assignment Number</label>
+          <select id="assignmentNo">
+            <option value="">Select</option>
+            <option value="1">Assignment 1</option>
+            <option value="2">Assignment 2</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Roll Number</label>
+          <input type="text" id="rollNo" placeholder="Ex: 21CS001">
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          <input type="text" id="department" placeholder="Ex: Computer Science">
+        </div>
+        <div class="form-group">
+          <label>Year</label>
+          <select id="year">
+            <option value="">Select Year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="subject" placeholder="Ex: Data Structures">
+        </div>
+        <div class="form-group">
+          <label>Topic</label>
+          <input type="text" id="topic" placeholder="Ex: Linked List Implementation">
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="submissionDate">
+        </div>
+        <button class="btn btn-success" onclick="createPage()">Create Friend Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 5: Result -->
+  <div class="page" id="pg-result">
+    <div class="page-scroll">
+      <div class="header">
+        <h1>Ready!</h1>
+        <p>Your Friend Page is ready</p>
+      </div>
+      <div id="friendPageOutput"></div>
+      <div style="max-width:700px; margin: 0 auto 40px; padding: 0 20px;">
+        <button class="btn btn-download" onclick="downloadPage()">Download Friend Page</button>
+        <button class="btn btn-primary" onclick="startOver()" style="margin-top:10px">Create New Page</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
